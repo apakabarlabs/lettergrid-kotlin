@@ -2,6 +2,7 @@ package fm.apakabar.lettergrid
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import java.text.Normalizer
 import kotlin.test.assertEquals
@@ -18,7 +19,7 @@ class CellTextTests {
 
     @Test
     fun textBecomesTheCellsEveryPortAgreesOn() {
-        for (item in Fixtures.decode("cell-text", ListSerializer(Case.serializer()))) {
+        for (item in Fixtures.decode("cell-text", ListSerializer(serializer<Case>()))) {
             val word = item.text.cellUppercased
             val cells = word.cells
             assertEquals(item.cells, cells, item.name)

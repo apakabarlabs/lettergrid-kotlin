@@ -21,10 +21,14 @@ allprojects {
 }
 
 subprojects {
-    apply(plugin = "io.gitlab.arturbosch.detekt")
-    extensions.configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension> {
+    apply(plugin = "dev.detekt")
+    extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
         buildUponDefaultConfig = true
-        config.setFrom(rootProject.file("detekt.yml"))
+        config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+    }
+    tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
+        outputs.upToDateWhen { false }
+        outputs.cacheIf { false }
     }
     plugins.withId("com.vanniktech.maven.publish") {
         extensions.configure<com.vanniktech.maven.publish.MavenPublishBaseExtension> {

@@ -21,8 +21,7 @@ class BoundedHeightTests {
                 rules = listOf(WordRule.straight(listOf(Direction.RIGHT))),
                 filler = Filler(filler()),
             )
-        val failure = assertFailsWith<BoardGenerator.Failure> { generator.request(listOf("CAT")) }
-        assertEquals(BoardGenerator.Failure.InvalidConfiguration, failure)
+        assertFailsWith<BoardGenerator.Failure.InvalidConfiguration> { generator.request(listOf("CAT")) }
     }
 
     @Test

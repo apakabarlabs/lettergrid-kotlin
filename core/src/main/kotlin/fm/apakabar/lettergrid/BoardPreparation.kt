@@ -9,7 +9,7 @@ internal fun BoardGenerator.placementRequest(
     firstRule: WordRule?,
 ): BoardRequest {
     validateConfiguration()
-    if (firstRule != null && !enables(firstRule)) throw Failure.InvalidConfiguration
+    if (firstRule != null && !enables(firstRule)) throw Failure.InvalidConfiguration()
     return checkedTargets(words, listOfNotNull(firstRule))
 }
 
@@ -18,7 +18,7 @@ internal fun BoardGenerator.placementRequest(
     leadingRules: List<WordRule>,
 ): BoardRequest {
     validateConfiguration()
-    if (!leadingRules.all(::enables)) throw Failure.InvalidConfiguration
+    if (!leadingRules.all(::enables)) throw Failure.InvalidConfiguration()
     return checkedTargets(words, leadingRules)
 }
 
@@ -71,7 +71,7 @@ private fun BoardGenerator.validateConfiguration() {
     val valid =
         columns > 0 && rows > 0 && directions.isNotEmpty() && downWords.first >= 0 &&
             rules.all { it.isValid } && (maxRows?.let { it >= rows } ?: true) && hasValidDirectionLimit
-    if (!valid) throw Failure.InvalidConfiguration
+    if (!valid) throw Failure.InvalidConfiguration()
 }
 
 internal fun BoardGenerator.targets(

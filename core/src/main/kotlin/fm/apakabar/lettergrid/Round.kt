@@ -189,14 +189,12 @@ class Round(
 
     private fun acceptedPlacement(path: List<Cell>): Placement? {
         val open = board.placements.filter { it !in foundPlacements }
-        open.firstOrNull { it.reads(path) }?.let { return it }
         val text = board.text(path)
-        val target = open.firstOrNull { it.word == text } ?: return null
-        if (rules.none { it.matches(path) }) return null
-        val drawn = Placement(target.word, path)
-        board = Board(board.letters, board.placements.map { if (it == target) drawn else it })
-        revealedCounts.remove(target)?.let { revealedCounts[drawn] = it }
-        return drawn
+        return open.firstOrNull { it.reads(path) }
+            ?: open
+                .firstOrNull { it.word == text }
+                ?.takeIf { rules.any { rule -> rule.matches(path) } }
+                ?.let { Placement(it.word, path) }
     }
 
     fun reveal(): Placement? {
@@ -215,6 +213,11 @@ class Round(
         hintOrder.letterIndices(placement.word).take(revealedCounts[placement] ?: 0)
 
     private fun record(placement: Placement): Placement {
+        val placed = board.placements.first { it.word == placement.word }
+        if (placed != placement) {
+            board = Board(board.letters, board.placements.map { if (it == placed) placement else it })
+            revealedCounts.remove(placed)?.let { revealedCounts[placement] = it }
+        }
         foundPlacements += placement
         revision.changed()
         if (foundPlacements.size == board.placements.size) phase = Phase.WON

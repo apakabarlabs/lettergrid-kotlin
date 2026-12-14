@@ -2,9 +2,11 @@ package fm.apakabar.lettergrid
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 class PackedRequestTests {
@@ -54,7 +56,7 @@ class PackedRequestTests {
 
     @Test
     fun theSolverDecidesWhetherWordsShareTheField() {
-        for (item in Fixtures.decode("packed-requests", ListSerializer(Case.serializer()))) {
+        for (item in Fixtures.decode("packed-requests", ListSerializer(serializer<Case>()))) {
             val rules = item.rules.map { it.wordRule }
             val generator =
                 BoardGenerator(
@@ -69,14 +71,12 @@ class PackedRequestTests {
                 )
             assertEquals(item.accepted ?: true, generator.accepts(item.words, leadingRules = item.leading), item.name)
             if (!item.fits) {
-                val expected =
-                    if (item.failure == "invalidConfiguration") {
-                        BoardGenerator.Failure.InvalidConfiguration
-                    } else {
-                        BoardGenerator.Failure.NoRoom(item.words, 7, 7)
-                    }
                 val failure = assertFailsWith<BoardGenerator.Failure>(item.name) { item.request(generator) }
-                assertEquals(expected, failure, item.name)
+                if (item.failure == "invalidConfiguration") {
+                    assertIs<BoardGenerator.Failure.InvalidConfiguration>(failure, item.name)
+                } else {
+                    assertEquals(BoardGenerator.Failure.NoRoom(item.words, 7, 7), failure, item.name)
+                }
                 continue
             }
             val request = item.request(generator)

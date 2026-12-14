@@ -11,14 +11,12 @@ import kotlin.test.assertFalse
 class BoardValidationTests {
     @Test
     fun aRaggedMatrixIsRejectedBeforeAnyCellCanBeRead() {
-        val failure = assertFailsWith<Board.Failure> { Board.validating(listOf("CAT".cells, "X".cells), emptyList()) }
-        assertEquals(Board.Failure.IrregularRows, failure)
+        assertFailsWith<Board.Failure.IrregularRows> { Board.validating(listOf("CAT".cells, "X".cells), emptyList()) }
     }
 
     @Test
     fun emptyRowsAreRejectedButAnEmptyBoardIsValid() {
-        val failure = assertFailsWith<Board.Failure> { Board.validating(listOf(emptyList()), emptyList()) }
-        assertEquals(Board.Failure.IrregularRows, failure)
+        assertFailsWith<Board.Failure.IrregularRows> { Board.validating(listOf(emptyList()), emptyList()) }
         val empty = Board.validating(emptyList(), emptyList())
         assertEquals(0, empty.rows)
         assertEquals(0, empty.columns)

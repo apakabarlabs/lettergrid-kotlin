@@ -75,7 +75,7 @@ class FillWordCheckTests {
         val random = SeededRandom(37uL)
         var position = 0
         val candidates = "ADXQZ".cells
-        repeat(300) {
+        repeat(300) { _ ->
             if (position == empty.size || (position > 0 && random.next() and 1uL == 0uL)) {
                 position -= 1
                 val cell = empty[position]

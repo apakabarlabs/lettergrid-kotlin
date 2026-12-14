@@ -1,6 +1,7 @@
 package fm.apakabar.lettergrid
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -26,7 +27,7 @@ class RunFreeFillGoldenTests {
 
     @Test
     fun incrementalFillingKeepsTheOriginalBoards() {
-        val fixture = Fixtures.decode("run-free-fill", Fixture.serializer())
+        val fixture = Fixtures.decode("run-free-fill", serializer<Fixture>())
         for (test in fixture.cases) {
             val rules = test.turns.map { WordRule(test.directions, it) }
             val fill =

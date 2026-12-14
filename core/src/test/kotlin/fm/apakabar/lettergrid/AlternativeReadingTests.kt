@@ -2,6 +2,7 @@ package fm.apakabar.lettergrid
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.MethodSource
 import kotlin.test.assertEquals
@@ -54,7 +55,7 @@ class AlternativeReadingTests {
 
     companion object {
         @JvmStatic
-        fun cases(): List<Case> = Fixtures.decode("alternative-readings", ListSerializer(Case.serializer()))
+        fun cases(): List<Case> = Fixtures.decode("alternative-readings", ListSerializer(serializer<Case>()))
 
         private fun cells(pairs: List<List<Int>>): List<Cell> = pairs.map { Cell(it[0], it[1]) }
     }

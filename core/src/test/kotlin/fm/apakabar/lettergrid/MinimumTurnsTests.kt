@@ -2,6 +2,7 @@ package fm.apakabar.lettergrid
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -19,7 +20,7 @@ class MinimumTurnsTests {
 
     @Test
     fun eachLengthNeedsTheFewestTurnsThatFitTheField() {
-        for (field in Fixtures.decode("minimum-turns", ListSerializer(Field.serializer()))) {
+        for (field in Fixtures.decode("minimum-turns", ListSerializer(serializer<Field>()))) {
             for ((length, turns) in field.turns) {
                 assertEquals(
                     turns,

@@ -16,14 +16,14 @@ internal data class PathPacking(
     val forbidsRuns: Boolean = false,
     val completes: (List<Placement>, Budget) -> Completion = { _, _ -> Completion.FITS },
 ) {
-    sealed class Outcome {
+    sealed interface Outcome {
         data class Placed(
             val placements: List<Placement>,
-        ) : Outcome()
+        ) : Outcome
 
-        data object Impossible : Outcome()
+        data object Impossible : Outcome
 
-        data object Undetermined : Outcome()
+        data object Undetermined : Outcome
     }
 
     enum class Completion { FITS, DOES_NOT_FIT, RAN_OUT }

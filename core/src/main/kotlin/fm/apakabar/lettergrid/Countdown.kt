@@ -4,7 +4,6 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 
 class Countdown(
     private val sleep: suspend (Duration) -> Unit = { delay(it) },
@@ -12,11 +11,11 @@ class Countdown(
     sealed class Failure(
         message: String,
     ) : Exception(message) {
-        data object InvalidInterval : Failure("The introduction interval must be a positive, representable duration.")
+        class InvalidInterval : Failure("The introduction interval must be a positive, representable duration.")
 
-        data object NoIntroductionProgress : Failure("The introduction callback did not advance the round.")
+        class NoIntroductionProgress : Failure("The introduction callback did not advance the round.")
 
-        data object NoClockProgress : Failure("The tick callback did not advance the round countdown.")
+        class NoClockProgress : Failure("The tick callback did not advance the round countdown.")
     }
 
     suspend fun run(
@@ -25,12 +24,12 @@ class Countdown(
         introduce: () -> Unit,
         tick: () -> Unit,
     ) {
-        val interval = SleepInterval(secondsPerLetter) ?: throw Failure.InvalidInterval
+        val interval = SleepInterval(secondsPerLetter) ?: throw Failure.InvalidInterval()
         repeatWhile(interval, { round.phase == Round.Phase.INTRODUCING }, { round.introduced }, introduce) {
-            Failure.NoIntroductionProgress
+            Failure.NoIntroductionProgress()
         }
         val clocked = { round.phase == Round.Phase.PLAYING && round.secondsLeft != null }
-        repeatWhile(SleepInterval.enforcing(1.0), clocked, { round.secondsLeft }, tick) { Failure.NoClockProgress }
+        repeatWhile(SleepInterval.enforcing(1.0), clocked, { round.secondsLeft }, tick) { Failure.NoClockProgress() }
     }
 
     private suspend fun repeatWhile(

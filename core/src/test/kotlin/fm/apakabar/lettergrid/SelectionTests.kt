@@ -2,6 +2,7 @@ package fm.apakabar.lettergrid
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
@@ -32,7 +33,7 @@ class SelectionTests {
 
     @Test
     fun dragsSelectTheCellsEveryPortAgreesOn() {
-        for (item in Fixtures.decode("selections", ListSerializer(Case.serializer()))) {
+        for (item in Fixtures.decode("selections", ListSerializer(serializer<Case>()))) {
             val board = Board(item.rows.map { it.cells }, emptyList())
             val cells =
                 board.selection(

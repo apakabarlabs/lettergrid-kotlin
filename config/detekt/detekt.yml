@@ -1,0 +1,26 @@
+naming:
+  FunctionNaming:
+    ignoreAnnotated:
+      - 'Composable'
+complexity:
+  LongParameterList:
+    ignoreAnnotated:
+      - 'Composable'
+style:
+  ForbiddenAnnotation:
+    active: true
+    annotations:
+      - reason: 'every suppression is agreed with the maintainer first'
+        value: 'kotlin.Suppress'
+      - reason: 'it is a java annotation. Use `Suppress` instead.'
+        value: 'java.lang.SuppressWarnings'
+      - reason: 'it is a java annotation. Use `kotlin.Deprecated` instead.'
+        value: 'java.lang.Deprecated'
+      - reason: 'it is a java annotation. Use `kotlin.annotation.MustBeDocumented` instead.'
+        value: 'java.lang.annotation.Documented'
+      - reason: 'it is a java annotation. Use `kotlin.annotation.Target` instead.'
+        value: 'java.lang.annotation.Target'
+      - reason: 'it is a java annotation. Use `kotlin.annotation.Retention` instead.'
+        value: 'java.lang.annotation.Retention'
+      - reason: 'it is a java annotation. Use `kotlin.annotation.Repeatable` instead.'
+        value: 'java.lang.annotation.Repeatable'

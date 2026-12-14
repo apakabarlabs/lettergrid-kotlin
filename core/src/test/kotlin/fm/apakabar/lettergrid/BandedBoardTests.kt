@@ -51,7 +51,7 @@ class BandedBoardTests {
         for (directions in directionSets) {
             for (downWords in listOf(0..2, 1..2)) {
                 val generator = generator(directions, downWords)
-                repeat(150) {
+                repeat(150) { _ ->
                     val words = words(random)
                     val first = if (random.nextBoolean()) null else random.pick(directions)
                     val request =
@@ -94,7 +94,7 @@ class BandedBoardTests {
         for (directions in directionSets) {
             for (downWords in listOf(0..2, 1..2)) {
                 val generator = generator(directions, downWords, maxRows = 7)
-                repeat(30) {
+                repeat(30) { _ ->
                     val words = words(random)
                     val first = random.pick(directions)
                     val request =

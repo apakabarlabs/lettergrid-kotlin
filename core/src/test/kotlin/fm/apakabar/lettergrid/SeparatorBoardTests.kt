@@ -2,6 +2,7 @@ package fm.apakabar.lettergrid
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -23,7 +24,7 @@ class SeparatorBoardTests {
 
     @Test
     fun separatorsHaveDecoysAndRemainCellsOfTheFoundPath() {
-        for (example in Fixtures.decode("separator-boards", ListSerializer(Example.serializer()))) check(example)
+        for (example in Fixtures.decode("separator-boards", ListSerializer(serializer<Example>()))) check(example)
     }
 
     private fun check(example: Example) {

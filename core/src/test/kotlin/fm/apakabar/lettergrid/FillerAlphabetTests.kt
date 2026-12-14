@@ -2,6 +2,7 @@ package fm.apakabar.lettergrid
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -22,7 +23,7 @@ class FillerAlphabetTests {
 
     @Test
     fun targetWordsMayUseTheWholeFillerAlphabet() {
-        for (item in Fixtures.decode("filler-alphabet", ListSerializer(Case.serializer()))) {
+        for (item in Fixtures.decode("filler-alphabet", ListSerializer(serializer<Case>()))) {
             val generator =
                 BoardGenerator(
                     size = BoardSize(columns = item.columns, rows = item.rows, maxRows = item.rows),

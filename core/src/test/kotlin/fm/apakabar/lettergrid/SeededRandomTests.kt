@@ -3,6 +3,7 @@ package fm.apakabar.lettergrid
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
@@ -26,7 +27,7 @@ class SeededRandomTests {
 
     @Test
     fun everyDrawFollowsTheRecordedSequence() {
-        for (item in Fixtures.decode("seeded-random", ListSerializer(Case.serializer()))) {
+        for (item in Fixtures.decode("seeded-random", ListSerializer(serializer<Case>()))) {
             val random = SeededRandom(item.seed.toULong())
             item.next?.let { next ->
                 assertEquals(next.map { it.toULong() }, next.map { random.next() }, item.name)

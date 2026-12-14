@@ -2,6 +2,7 @@ package fm.apakabar.lettergrid
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.MethodSource
@@ -72,7 +73,7 @@ class RepeatedLettersTests {
 
     @Test
     fun generatedBoardsNeverExtendAWordRunOrCreateARunAcrossWords() {
-        for (item in Fixtures.decode("repeated-letters", ListSerializer(Case.serializer()))) {
+        for (item in Fixtures.decode("repeated-letters", ListSerializer(serializer<Case>()))) {
             val rules = listOf(WordRule(Direction.entries, item.turns))
             val request =
                 BoardGenerator(

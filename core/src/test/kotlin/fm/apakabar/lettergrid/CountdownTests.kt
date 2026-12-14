@@ -27,11 +27,9 @@ class CountdownTests {
     fun invalidIntervalsAreReportedBeforeSleeping(seconds: Double) =
         runTest {
             val round = Round(board, right, RoundOptions(introduces = true))
-            val failure =
-                assertFailsWith<Countdown.Failure> {
-                    Countdown { throw SleepFailure() }.run(round, seconds, introduce = {}, tick = {})
-                }
-            assertEquals(Countdown.Failure.InvalidInterval, failure)
+            assertFailsWith<Countdown.Failure.InvalidInterval> {
+                Countdown { throw SleepFailure() }.run(round, seconds, introduce = {}, tick = {})
+            }
         }
 
     @Test
@@ -39,14 +37,12 @@ class CountdownTests {
         runTest {
             val introduction = Round(board, right, RoundOptions(introduces = true))
             val playing = Round(board, right, RoundOptions(seconds = 1))
-            assertEquals(
-                Countdown.Failure.NoIntroductionProgress,
-                assertFailsWith<Countdown.Failure> { Countdown {}.run(introduction, 0.1, introduce = {}, tick = {}) },
-            )
-            assertEquals(
-                Countdown.Failure.NoClockProgress,
-                assertFailsWith<Countdown.Failure> { Countdown {}.run(playing, 0.1, introduce = {}, tick = {}) },
-            )
+            assertFailsWith<Countdown.Failure.NoIntroductionProgress> {
+                Countdown {}.run(introduction, 0.1, introduce = {}, tick = {})
+            }
+            assertFailsWith<Countdown.Failure.NoClockProgress> {
+                Countdown {}.run(playing, 0.1, introduce = {}, tick = {})
+            }
         }
 
     @Test

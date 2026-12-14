@@ -71,7 +71,7 @@ class Board private constructor(
     sealed class Failure(
         message: String,
     ) : Exception(message) {
-        data object IrregularRows : Failure("A board must have equally wide, nonempty rows.")
+        class IrregularRows : Failure("A board must have equally wide, nonempty rows.")
 
         data class DuplicateWord(
             val word: String,
@@ -104,7 +104,7 @@ class Board private constructor(
         val regular = letters.isEmpty() || (columns > 0 && letters.all { it.size == columns })
         val words = mutableSetOf<String>()
         return if (!regular) {
-            Failure.IrregularRows
+            Failure.IrregularRows()
         } else {
             placements.firstNotNullOfOrNull { placement ->
                 when {

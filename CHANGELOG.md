@@ -12,6 +12,44 @@ build the same board. Patch numbers are counted separately in each library, and 
 release never changes behaviour, so a seed gives the same board across patch releases; a
 minor release may change the boards.
 
+## [0.27.2] - 2026-12-15
+
+### Changed
+
+- Six failures without properties are classes instead of objects:
+  `Board.Failure.IrregularRows`, `BoardGenerator.Failure.InvalidConfiguration`,
+  `Countdown.Failure.InvalidInterval`, `Countdown.Failure.NoIntroductionProgress`,
+  `Countdown.Failure.NoClockProgress` and `LetterWeights.Failure.Empty`. Each thrown failure
+  is now a new exception with the stack trace of the place that threw it. As a shared object,
+  every failure of a kind carried the stack trace of the first one.
+
+  Code that checks the type with `is` or `assertFailsWith` works unchanged. Code that names
+  the object as a value, in `==` or as a `when` branch, no longer compiles: check the type
+  with `is` instead. To create one of these failures yourself, call its constructor, as in
+  `BoardGenerator.Failure.InvalidConfiguration()`. Two failures of the same kind are no
+  longer equal, and `toString()` gives the class name with the message, as for any
+  exception, instead of the bare name.
+
+  Before:
+
+  ```kotlin
+  when (failure) {
+      BoardGenerator.Failure.InvalidConfiguration -> showSettingsError()
+      else -> showRetry()
+  }
+  ```
+
+  Now:
+
+  ```kotlin
+  when (failure) {
+      is BoardGenerator.Failure.InvalidConfiguration -> showSettingsError()
+      else -> showRetry()
+  }
+  ```
+
+  Boards are unchanged.
+
 ## [0.27.1] - 2026-11-20
 
 ### Changed

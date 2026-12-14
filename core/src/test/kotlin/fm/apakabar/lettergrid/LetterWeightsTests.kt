@@ -1,6 +1,7 @@
 package fm.apakabar.lettergrid
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
@@ -74,7 +75,7 @@ class LetterWeightsTests {
         }
     }
 
-    private fun cases() = Fixtures.decode("letter-weights", WeightCases.serializer())
+    private fun cases() = Fixtures.decode("letter-weights", serializer<WeightCases>())
 
     @Serializable
     private data class WeightCases(

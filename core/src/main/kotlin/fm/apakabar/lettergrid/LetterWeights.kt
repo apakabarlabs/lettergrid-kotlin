@@ -49,7 +49,7 @@ class LetterWeights private constructor(
     sealed class Failure(
         message: String,
     ) : Exception(message) {
-        data object Empty : Failure("There are no filler letters.")
+        class Empty : Failure("There are no filler letters.")
 
         data class NotALetter(
             val key: String,
@@ -137,7 +137,7 @@ class LetterWeights private constructor(
             val sums = linkedMapOf<String, Double>()
             val failure =
                 when {
-                    weights.isEmpty() -> Failure.Empty
+                    weights.isEmpty() -> Failure.Empty()
                     !(sameNeighbour > 0 && sameNeighbour <= 1) -> Failure.SameNeighbourOutsideFraction(sameNeighbour)
                     else -> sorted.firstNotNullOfOrNull { (key, weight) -> added(key, weight, sums) }
                 }

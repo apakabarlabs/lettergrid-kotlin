@@ -1,7 +1,8 @@
+SHELL := /bin/bash
 .DEFAULT_GOAL := build
 VERSION = $(shell sed -n 's/^\#\# \[\([^]]*\)\].*/\1/p' CHANGELOG.md | head -1)
 
-.PHONY: install-tools comments lint detekt lint-fix format test-build test docs build release publish publish-local publish-check
+.PHONY: install-tools comments lint lint-fix format test-build test docs build release publish publish-local publish-check
 
 install-tools:
 	python3 -m pip install --quiet --upgrade git+https://github.com/botforge-pro/commentcensor.git
@@ -11,9 +12,9 @@ comments:
 
 lint: comments
 	./gradlew ktlintCheck
-
-detekt:
-	./gradlew detekt
+	mkdir -p build
+	set -o pipefail; ./gradlew detektMain detektTest 2>&1 | tee build/detekt.log
+	! grep "compiler errors found during analysis" build/detekt.log
 
 lint-fix:
 	./gradlew ktlintFormat

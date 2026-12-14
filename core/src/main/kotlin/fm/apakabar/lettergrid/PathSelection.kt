@@ -1,5 +1,7 @@
 package fm.apakabar.lettergrid
 
+import kotlinx.serialization.serializer
+
 fun Board.selection(
     extending: List<Cell>,
     toward: Cell,
@@ -81,4 +83,4 @@ private fun Board.continuedSelection(
 }
 
 internal val Direction.serialName: String
-    get() = Direction.serializer().descriptor.getElementName(ordinal)
+    get() = serializer<Direction>().descriptor.getElementName(ordinal)

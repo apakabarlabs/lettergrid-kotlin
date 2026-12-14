@@ -146,8 +146,10 @@ internal data class PathSearch(
 
         val turnings: List<List<Direction>> =
             (0 until STEPS_PER_AXIS * STEPS_PER_AXIS).map { position ->
-                Direction.entries.firstOrNull { position == position(it) }?.let { listOf(it) + it.perpendiculars }
-                    ?: emptyList()
+                Direction.entries
+                    .firstOrNull { position == position(it) }
+                    ?.let { listOf(it) + it.perpendiculars }
+                    .orEmpty()
             }
 
         fun ways(

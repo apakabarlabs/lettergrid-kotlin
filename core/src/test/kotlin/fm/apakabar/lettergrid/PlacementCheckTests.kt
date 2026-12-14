@@ -2,9 +2,11 @@ package fm.apakabar.lettergrid
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 class PlacementCheckTests {
@@ -75,29 +77,32 @@ class PlacementCheckTests {
                 )
             }
 
-        fun failure(outcome: String): BoardGenerator.Failure =
+        fun assertFailure(
+            outcome: String,
+            failure: BoardGenerator.Failure,
+        ) {
+            val cells = words.map { it.cellUppercased }
             when (outcome) {
-                "invalidConfiguration" -> BoardGenerator.Failure.InvalidConfiguration
+                "invalidConfiguration" -> assertIs<BoardGenerator.Failure.InvalidConfiguration>(failure, name)
                 "unsettled" ->
-                    BoardGenerator.Failure.Unsettled(
-                        words.map { it.cellUppercased },
-                        columns,
-                        maxRows ?: rows,
-                    )
-                else -> BoardGenerator.Failure.NoRoom(words.map { it.cellUppercased }, columns, rows)
+                    assertEquals(BoardGenerator.Failure.Unsettled(cells, columns, maxRows ?: rows), failure, name)
+                else -> assertEquals(BoardGenerator.Failure.NoRoom(cells, columns, rows), failure, name)
             }
+        }
     }
 
     @Test
     fun placementAndCompletePreparationHaveSeparateGuarantees() {
-        for (item in Fixtures.decode("placement-checks", ListSerializer(Case.serializer()))) {
+        for (item in Fixtures.decode("placement-checks", ListSerializer(serializer<Case>()))) {
             val generator = item.generator()
             if (item.placement == "placed") {
                 assertTrue(item.request == "prepared" || item.request == "unsettled", item.name)
                 item.check(generator)
             } else {
-                val failure = assertFailsWith<BoardGenerator.Failure>(item.name) { item.check(generator) }
-                assertEquals(item.failure(item.placement), failure, item.name)
+                item.assertFailure(
+                    item.placement,
+                    assertFailsWith<BoardGenerator.Failure>(item.name) { item.check(generator) },
+                )
             }
             if (item.request == "prepared") {
                 val request = item.prepare(generator)
@@ -109,8 +114,10 @@ class PlacementCheckTests {
                     )
                 }
             } else {
-                val failure = assertFailsWith<BoardGenerator.Failure>(item.name) { item.prepare(generator) }
-                assertEquals(item.failure(item.request), failure, item.name)
+                item.assertFailure(
+                    item.request,
+                    assertFailsWith<BoardGenerator.Failure>(item.name) { item.prepare(generator) },
+                )
             }
         }
     }

@@ -2,6 +2,7 @@ package fm.apakabar.lettergrid
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -71,7 +72,7 @@ class PathPackingTests {
         val cases: List<PackingCase>,
     )
 
-    private fun cases() = Fixtures.decode("path-packing", PackingFixture.serializer()).cases
+    private fun cases() = Fixtures.decode("path-packing", serializer<PackingFixture>()).cases
 
     @Test
     fun eachCaseEndsAsProvedByHand() {

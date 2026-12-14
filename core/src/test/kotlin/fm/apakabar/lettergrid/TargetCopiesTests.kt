@@ -2,6 +2,7 @@ package fm.apakabar.lettergrid
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -23,7 +24,7 @@ class TargetCopiesTests {
 
     @Test
     fun everyTargetCharacterButAOneLetterWordStandsOnTheBoardAtLeastTwice() {
-        for (item in Fixtures.decode("target-copies", ListSerializer(Case.serializer()))) {
+        for (item in Fixtures.decode("target-copies", ListSerializer(serializer<Case>()))) {
             val generator =
                 BoardGenerator(
                     size =

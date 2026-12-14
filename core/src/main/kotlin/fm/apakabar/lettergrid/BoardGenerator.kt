@@ -29,11 +29,12 @@ class BoardGenerator private constructor(
                     ": the search ran out, or every layout found leaves three equal letters in a line.",
             )
 
-        data object InvalidConfiguration : Failure(
-            "Grid dimensions must be positive, rules nonempty and valid, and the vertical " +
-                "minimum nonnegative. A maximum height must be at least the minimum. " +
-                "A per-direction word limit must be positive. Leading rules must be enabled.",
-        )
+        class InvalidConfiguration :
+            Failure(
+                "Grid dimensions must be positive, rules nonempty and valid, and the vertical " +
+                    "minimum nonnegative. A maximum height must be at least the minimum. " +
+                    "A per-direction word limit must be positive. Leading rules must be enabled.",
+            )
     }
 
     internal val columns: Int get() = size.columns

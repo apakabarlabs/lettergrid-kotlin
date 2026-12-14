@@ -2,6 +2,7 @@ package fm.apakabar.lettergrid
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.serializer
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
@@ -31,7 +32,7 @@ class SeededBoardTests {
 
     @Test
     fun aSeedKeepsItsRecordedBoard() {
-        val fixture = Fixtures.decode("seeded-boards", Fixture.serializer())
+        val fixture = Fixtures.decode("seeded-boards", serializer<Fixture>())
         val filler = LetterWeights(fixture.filler)
         for (test in fixture.cases) {
             val board = request(test, filler).board(fixture.seed.toULong())
