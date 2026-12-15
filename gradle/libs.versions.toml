@@ -7,7 +7,7 @@ mavenPublish = "0.37.0"
 ktlintPlugin = "14.2.0"
 dokka = "2.3.0"
 detekt = "2.0.0-alpha.8"
-kotaml = "0.113.0"
+kotaml = "0.114.0"
 coroutines = "1.11.0"
 icu4j = "79.1"
 

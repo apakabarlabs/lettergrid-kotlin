@@ -15,7 +15,7 @@ object Fixtures {
     fun <T> decode(
         name: String,
         deserializer: DeserializationStrategy<T>,
-    ): T = Yaml.default.decodeFromString(deserializer, bytes("$name.yaml").decodeToString())
+    ): T = Yaml.decodeFromString(deserializer, bytes("$name.yaml").decodeToString())
 
     fun copied(): Set<String> {
         val directory =

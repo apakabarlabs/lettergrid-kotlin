@@ -57,7 +57,7 @@ internal data class Generation(
                 checkNotNull(Generation::class.java.getResourceAsStream("/fm/apakabar/lettergrid/generation.yaml")) {
                     "generation.yaml is missing from the LetterGrid resources"
                 }.use { it.readBytes().decodeToString() }
-            val settings = Yaml.default.decodeFromString(serializer<Generation>(), text)
+            val settings = Yaml.decodeFromString(serializer<Generation>(), text)
             check(settings.supportedTurns.size == 2) { "supportedTurns names a first and last" }
             check(settings.fill.runLength >= 2) { "fill.runLength names a run of two or more" }
             settings
