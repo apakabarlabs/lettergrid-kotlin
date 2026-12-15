@@ -83,10 +83,17 @@ class PlacementCheckTests {
         ) {
             val cells = words.map { it.cellUppercased }
             when (outcome) {
-                "invalidConfiguration" -> assertIs<BoardGenerator.Failure.InvalidConfiguration>(failure, name)
-                "unsettled" ->
+                "invalidConfiguration" -> {
+                    assertIs<BoardGenerator.Failure.InvalidConfiguration>(failure, name)
+                }
+
+                "unsettled" -> {
                     assertEquals(BoardGenerator.Failure.Unsettled(cells, columns, maxRows ?: rows), failure, name)
-                else -> assertEquals(BoardGenerator.Failure.NoRoom(cells, columns, rows), failure, name)
+                }
+
+                else -> {
+                    assertEquals(BoardGenerator.Failure.NoRoom(cells, columns, rows), failure, name)
+                }
             }
         }
     }

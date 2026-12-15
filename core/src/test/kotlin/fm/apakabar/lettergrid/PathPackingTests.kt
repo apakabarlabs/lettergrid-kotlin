@@ -83,8 +83,14 @@ class PathPackingTests {
                     assertEquals("placed", item.outcome, item.name)
                     expectBoard(outcome.placements, item, packing.rules, packing.downWords)
                 }
-                PathPacking.Outcome.Impossible -> assertEquals("impossible", item.outcome, item.name)
-                PathPacking.Outcome.Undetermined -> assertEquals("undetermined", item.outcome, item.name)
+
+                PathPacking.Outcome.Impossible -> {
+                    assertEquals("impossible", item.outcome, item.name)
+                }
+
+                PathPacking.Outcome.Undetermined -> {
+                    assertEquals("undetermined", item.outcome, item.name)
+                }
             }
         }
     }
@@ -165,12 +171,19 @@ class PathPackingTests {
 
     private fun signature(outcome: PathPacking.Outcome): String =
         when (outcome) {
-            PathPacking.Outcome.Impossible -> "impossible"
-            PathPacking.Outcome.Undetermined -> "undetermined"
-            is PathPacking.Outcome.Placed ->
+            PathPacking.Outcome.Impossible -> {
+                "impossible"
+            }
+
+            PathPacking.Outcome.Undetermined -> {
+                "undetermined"
+            }
+
+            is PathPacking.Outcome.Placed -> {
                 outcome.placements.joinToString("|") { placement ->
                     placement.word + "=" + placement.cells.joinToString(";") { "${it.row},${it.column}" }
                 }
+            }
         }
 
     private fun expectBoard(

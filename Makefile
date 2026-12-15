@@ -13,7 +13,7 @@ comments:
 lint: comments
 	./gradlew ktlintCheck
 	mkdir -p build
-	set -o pipefail; ./gradlew detektMain detektTest 2>&1 | tee build/detekt.log
+	set -o pipefail; ./gradlew detektMain --rerun detektTest --rerun 2>&1 | tee build/detekt.log
 	! grep "compiler errors found during analysis" build/detekt.log
 
 lint-fix:

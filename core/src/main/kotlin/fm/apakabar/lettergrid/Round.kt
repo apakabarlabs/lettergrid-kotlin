@@ -18,7 +18,10 @@ enum class HintOrder {
 
     internal fun letterIndices(word: String): List<Int> =
         when (this) {
-            FROM_START -> (0 until word.cellCount).toList()
+            FROM_START -> {
+                (0 until word.cellCount).toList()
+            }
+
             ANY_BUT_FIRST -> {
                 val seed =
                     word.codePoints().toArray().fold(0xCBF29CE484222325uL) { hash, scalar ->
@@ -251,7 +254,8 @@ class Round(
                         rules.any {
                             it.matches(
                                 placement,
-                            ) || (placement.isPalindrome && it.matches(placement.reversed))
+                            ) ||
+                                (placement.isPalindrome && it.matches(placement.reversed))
                         }
                 if (!selectable) throw Failure.UnselectableWord(placement.word)
             }

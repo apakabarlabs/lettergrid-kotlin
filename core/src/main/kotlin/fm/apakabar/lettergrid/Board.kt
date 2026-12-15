@@ -109,9 +109,12 @@ class Board private constructor(
             placements.firstNotNullOfOrNull { placement ->
                 when {
                     !words.add(placement.word) -> Failure.DuplicateWord(placement.word)
+
                     !fits(
                         placement,
-                    ) || text(placement.cells) != placement.word -> Failure.InvalidPlacement(placement.word)
+                    ) ||
+                        text(placement.cells) != placement.word -> Failure.InvalidPlacement(placement.word)
+
                     else -> null
                 }
             }
@@ -149,8 +152,14 @@ class Board private constructor(
     ): List<Cell> {
         val best = if (contains(from)) bestReach(from, toward, along) else null
         return when {
-            !contains(from) -> emptyList()
-            best == null -> listOf(from)
+            !contains(from) -> {
+                emptyList()
+            }
+
+            best == null -> {
+                listOf(from)
+            }
+
             else -> {
                 val nearest = floor(best.distance + HALF_CELL)
                 val distance = minOf((maxOf(rows, columns) - 1).toDouble(), nearest).toInt()

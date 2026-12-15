@@ -96,7 +96,8 @@ internal data class PathPacking(
             val counted = vertical + if (candidate.placement.direction.isVertical) 1 else 0
             val withinDownWords = counted <= downWords.last && counted + remaining >= downWords.first
             if (exhausted || !withinDownWords) return false
-            return directionCounts.hasRoom(candidate.placement.direction) && fits(candidate, words[index]) &&
+            return directionCounts.hasRoom(candidate.placement.direction) &&
+                fits(candidate, words[index]) &&
                 descends(candidate, index, counted, depth)
         }
 

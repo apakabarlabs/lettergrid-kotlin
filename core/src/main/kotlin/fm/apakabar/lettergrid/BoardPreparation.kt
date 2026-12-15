@@ -69,8 +69,13 @@ private fun BoardGenerator.targetRequest(
 
 private fun BoardGenerator.validateConfiguration() {
     val valid =
-        columns > 0 && rows > 0 && directions.isNotEmpty() && downWords.first >= 0 &&
-            rules.all { it.isValid } && (maxRows?.let { it >= rows } ?: true) && hasValidDirectionLimit
+        columns > 0 &&
+            rows > 0 &&
+            directions.isNotEmpty() &&
+            downWords.first >= 0 &&
+            rules.all { it.isValid } &&
+            (maxRows?.let { it >= rows } ?: true) &&
+            hasValidDirectionLimit
     if (!valid) throw Failure.InvalidConfiguration()
 }
 

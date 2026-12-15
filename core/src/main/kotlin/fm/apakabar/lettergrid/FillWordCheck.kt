@@ -31,10 +31,19 @@ internal class FillWordCheck(
     ): Boolean {
         val directions = directions
         return when {
-            index.longest <= 0 -> true
-            directions == null -> isClean(board, index, rules, letters)
-            !fixedIsClean -> false
-            else ->
+            index.longest <= 0 -> {
+                true
+            }
+
+            directions == null -> {
+                isClean(board, index, rules, letters)
+            }
+
+            !fixedIsClean -> {
+                false
+            }
+
+            else -> {
                 directions.all { direction ->
                     (0 until index.longest)
                         .asSequence()
@@ -42,6 +51,7 @@ internal class FillWordCheck(
                         .takeWhile { (start, _) -> board.contains(start) }
                         .all { (start, distance) -> isClean(start, direction, distance, letters) }
                 }
+            }
         }
     }
 
@@ -84,12 +94,19 @@ internal class FillWordCheck(
             val longestLine = minOf(longest, maxOf(board.rows, board.columns))
             val factors = listOf(board.rows, board.columns, directions.size, longestLine)
             return when {
-                longest <= 0 || directions.isEmpty() -> true
-                board.rows <= 0 || board.columns <= 0 -> false
-                else ->
+                longest <= 0 || directions.isEmpty() -> {
+                    true
+                }
+
+                board.rows <= 0 || board.columns <= 0 -> {
+                    false
+                }
+
+                else -> {
                     factors.fold(NoiseSearch.maximumVisits as Int?) { available, factor ->
                         available?.takeIf { factor <= it }?.div(factor)
                     } != null
+                }
             }
         }
     }

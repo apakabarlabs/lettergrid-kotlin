@@ -123,7 +123,9 @@ class LetterWeights private constructor(
     }
 
     override fun equals(other: Any?): Boolean =
-        other is LetterWeights && other.letters == letters && other.weights == weights &&
+        other is LetterWeights &&
+            other.letters == letters &&
+            other.weights == weights &&
             other.sameNeighbour == sameNeighbour
 
     override fun hashCode(): Int = (letters.hashCode() * 31 + weights.hashCode()) * 31 + sameNeighbour.hashCode()

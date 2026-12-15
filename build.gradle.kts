@@ -64,7 +64,7 @@ subprojects {
     }
     plugins.withId("org.jlleitschuh.gradle.ktlint") {
         extensions.configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
-            version.set("1.7.1")
+            version.set("2.0.0")
             outputToConsole.set(true)
             ignoreFailures.set(false)
             filter {

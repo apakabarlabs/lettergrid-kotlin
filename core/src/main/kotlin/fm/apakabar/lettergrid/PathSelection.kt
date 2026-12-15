@@ -10,14 +10,27 @@ fun Board.selection(
     val start = extending.firstOrNull()
     val index = extending.indexOf(toward)
     return when {
-        start == null -> extending
-        rules.all { it.turns == 0 } -> selection(start, toward, rules.startDirectionsInOrder)
-        !contains(toward) -> extending
-        index >= 0 -> extending.take(index + 1)
-        else ->
+        start == null -> {
+            extending
+        }
+
+        rules.all { it.turns == 0 } -> {
+            selection(start, toward, rules.startDirectionsInOrder)
+        }
+
+        !contains(toward) -> {
+            extending
+        }
+
+        index >= 0 -> {
+            extending.take(index + 1)
+        }
+
+        else -> {
             firstSegmentSelection(extending, toward, rules)
                 ?: continuationWays(extending, rules)?.let { continuedSelection(extending, toward, it) }
                 ?: extending
+        }
     }
 }
 
