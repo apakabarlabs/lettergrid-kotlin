@@ -99,6 +99,16 @@ jobs:
         with:
           java-version: "17"
           distribution: temurin
+      - name: Restore the Gradle cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-jdk17-${{ hashFiles('**/*.gradle*', 'gradle/wrapper/gradle-wrapper.properties') }}-${{ github.sha }}
+          restore-keys: |
+            gradle-${{ runner.os }}-jdk17-${{ hashFiles('**/*.gradle*', 'gradle/wrapper/gradle-wrapper.properties') }}-
+            gradle-${{ runner.os }}-jdk17-
       - uses: gradle/actions/setup-gradle@v6
         with:
           github-token: ""
@@ -150,6 +160,16 @@ jobs:
         with:
           java-version: "17"
           distribution: temurin
+      - name: Restore the Gradle cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-jdk17-${{ hashFiles('**/*.gradle*', 'gradle/wrapper/gradle-wrapper.properties') }}-${{ github.sha }}
+          restore-keys: |
+            gradle-${{ runner.os }}-jdk17-${{ hashFiles('**/*.gradle*', 'gradle/wrapper/gradle-wrapper.properties') }}-
+            gradle-${{ runner.os }}-jdk17-
       - uses: gradle/actions/setup-gradle@v6
         with:
           github-token: ""
