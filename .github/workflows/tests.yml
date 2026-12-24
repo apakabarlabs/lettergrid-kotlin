@@ -21,6 +21,11 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      # No Gradle or Kotlin daemon outlives a build here, so nothing is still writing to
+      # ~/.gradle/caches when it is saved; `--stop` returns before a daemon finishes cleaning
+      # the cache up, and tar then fails with "file changed as we read it".
+      GRADLE_OPTS: -Dorg.gradle.daemon=false -Dorg.gradle.project.kotlin.compiler.execution.strategy=in-process
     steps:
       - uses: actions/checkout@v7
         with:
@@ -54,10 +59,6 @@ jobs:
         run: make build
       - name: Build the publication
         run: make publish-local
-      # The daemon may still be writing to the cache, so it stops before the save.
-      - name: Stop Gradle
-        if: success() && github.event_name == 'push' && steps.gradle-cache.outputs.cache-hit != 'true'
-        run: ./gradlew --stop
       - name: Save the Gradle cache
         if: success() && github.event_name == 'push' && steps.gradle-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
